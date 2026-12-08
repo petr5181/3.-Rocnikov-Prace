@@ -1,10 +1,12 @@
 using System;
-using System.Numerics;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class State : MonoBehaviour
 {
+    public GameObject divisionPrefab;
+    public Transform spawnPoint;
+
     [SerializeField] public string stateName;
     [SerializeField] public int politicalpower;
     [SerializeField] public int Weeklypoliticalpower;
@@ -71,5 +73,34 @@ public class State : MonoBehaviour
 
         OnStateDataChanged?.Invoke();
         Debug.Log("Změnil jsi zákon");
+    }
+
+    public bool CanRecruitDivison(DivisionTemplate template)
+    {
+        if (template  == null) return false;
+        if (manpower < template.manpowerCost) return false;
+        if (guns < template.gunsCost) return false;
+
+        return true;
+    }
+
+    public void TryRecruitDivision(DivisionTemplate template)
+    {
+        if (CanRecruitDivison(template) == false) return;
+
+        GameObject prefabToSpawn = template.divisionPrefab;
+
+        manpower -= template.manpowerCost;
+        guns -= template.gunsCost;
+        OnStateDataChanged?.Invoke();
+
+        Vector3 pos = spawnPoint.position;
+        GameObject newDivObj = Instantiate(prefabToSpawn, pos, Quaternion.identity);
+
+        FeetDivision div = newDivObj.GetComponent<FeetDivision>();
+        if (div != null) 
+        {
+            div.Initialize(template);
+        }
     }
 }
