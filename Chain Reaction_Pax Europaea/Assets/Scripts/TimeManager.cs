@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 public class TimeManager : MonoBehaviour
 {
     public static event Action OnWeekPassed;
+    public static event Action OnDayPassed;
+    public bool IsTimeStopped => timeStopped;
 
     [SerializeField] private float secondsPerDay = 1f;
     [SerializeField] private TextMeshProUGUI dateText;
@@ -30,8 +32,9 @@ public class TimeManager : MonoBehaviour
             timer -= secondsPerDay;
             currentDate = currentDate.AddDays(1);
             UpdateDateText();
+            OnDayPassed?.Invoke();
             DayChange();
-        } 
+        }
     }
 
     private void UpdateDateText()

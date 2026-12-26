@@ -128,6 +128,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1404a6fdd14562f41b38ada4bbf10511, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FeetDivision
+  moveFrames:
+  - {fileID: 7662752359691097226, guid: 0df511c8c86a29d4391ba0d56d13b305, type: 3}
+  - {fileID: 86744505357417973, guid: b63a6d1356930f546b7c4fdf10c4231e, type: 3}
+  - {fileID: 1278019993293134912, guid: d74dcbb67ec6a874a99311ad2b11ca05, type: 3}
+  - {fileID: -2765548783052524443, guid: c16d262c7fa5f6846875bf7ac818beea, type: 3}
+  - {fileID: 4603805262311112534, guid: 93116815aa3ceea4c9be822182d34f01, type: 3}
+  - {fileID: -2699018704720654602, guid: 91ab8f74fe7fde84b97ca20f5e046455, type: 3}
+  frameInterval: 0.12
   divisionName: Basic Infantry Division
   hp: 70
   softAttack: 15
